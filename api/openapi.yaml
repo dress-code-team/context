@@ -11,7 +11,7 @@ paths:
     post:
       tags: [auth]
       summary: 구글 로그인
-      description: 최초 로그인 시 구글 계정으로 가입한다.
+      description: MVP는 구글 로그인만 지원한다. 최초 로그인 시 가입하고 이후 로그인은 기존 계정과 연결한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -80,14 +80,14 @@ paths:
     get:
       tags: [catalog]
       summary: 업체 목록 조회
-      description: 종류, 지역, 키워드로 업체를 찾는다.
+      description: 종류, 지역, 키워드로 업체를 찾는다. MVP 조회 대상은 드레스샵이다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
     post:
       tags: [catalog]
       summary: 업체 직접 등록
-      description: 등록자만 볼 수 있는 업체를 만들고 등록자의 후보에도 추가한다.
+      description: 등록자만 볼 수 있는 드레스샵을 만들고 등록자의 후보에도 추가한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -101,7 +101,7 @@ paths:
     get:
       tags: [catalog]
       summary: 업체 상세 조회
-      description: 소개, 디자인 성향, 이미지, 공개 가격을 확인한다.
+      description: 드레스샵의 소개, 디자인 성향, 이미지, 공개 가격을 확인한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -117,7 +117,7 @@ paths:
     put:
       tags: [hall]
       summary: 웨딩홀 등록
-      description: 정해진 홀의 분위기와 크기를 등록하거나 수정한다.
+      description: 이미 정한 웨딩홀의 분위기와 크기를 선택적으로 등록하거나 수정한다. 드레스샵 추천에 활용한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -154,7 +154,7 @@ paths:
     get:
       tags: [design]
       summary: 기본 드레스 이미지 조회
-      description: 초기 취향 탐색에 사용할 다양한 속성의 이미지를 읽는다.
+      description: 취향 탐색용으로 미리 준비한 드레스 이미지 목록을 조회한다. 외부 API로 확보하거나 AI로 미리 생성한 이미지를 제공한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -162,7 +162,7 @@ paths:
     post:
       tags: [design]
       summary: 드레스 이미지 생성 요청
-      description: 생성을 접수하고 비동기 작업 ID를 돌려준다.
+      description: 생성을 접수하고 비동기 작업 ID를 돌려준다. 초기 MVP에는 이미지 생성·재생성 횟수 제한이 없다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -288,7 +288,7 @@ paths:
     post:
       tags: [tour]
       summary: 업체 후보 등록
-      description: 업체를 후보로 저장하거나 투어 대상으로 선택한다.
+      description: 드레스샵을 후보로 저장하거나 투어 대상으로 선택한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'

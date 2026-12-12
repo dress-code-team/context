@@ -8,6 +8,18 @@
 | OpenAPI JSON | 로컬 백엔드의 `GET /v3/api-docs`에서 받는다. 프론트 개발자와 AI는 같은 서버에서 받은 파일을 열어 경로, 필수 필드, 스키마 참조와 응답 코드를 확인한다. |
 | Swagger UI | 같은 서버의 `/swagger-ui.html`을 열고 작업을 선택해 예시 요청을 보낸다. 실제 응답의 상태 코드와 본문을 합의한 예시 및 JSON과 대조한다. |
 
+## 공통 오류 응답
+
+오류 본문은 `success: false`, `code`, `message`, `data: null`을 담는다. 프론트는 HTTP 상태와 본문의 코드를 함께 확인한다.
+
+| 요청 사례 | HTTP | 본문의 `code` |
+| --- | --- | --- |
+| JSON을 읽을 수 없거나 필드 타입이 다름. 예를 들어 정수 ID에 `"11"` 또는 `11.9`, 문자열에 `true`, enum에 숫자를 보내면 형식 오류로 처리한다. | 400 | `COMMON400` |
+| 해당 경로에서 지원하지 않는 HTTP 메서드 | 405 | `COMMON405` |
+| 해당 작업이 지원하지 않는 요청 미디어 타입(`Content-Type`) | 415 | `COMMON415` |
+
+도메인 오류는 해당 상태와 코드를 유지한다. 예를 들어 빌더에 존재하지 않는 태그 ID를 보내면 HTTP 400과 `DESIGN4001`을 반환한다. [JSON 타입 검증](https://github.com/dress-code-team/backend/pull/14#issuecomment-7648013325) · [공통 오류 코드 통합](https://github.com/dress-code-team/backend/pull/29#issuecomment-7653879892)
+
 ## 한 기능을 연결할 때
 
 업무 API는 해당 도메인의 `controller`에 구현한다. 요청을 처리하는 계층과 서비스·저장소의 책임은 [백엔드 패키지와 계층](../domain/backend-architecture.md)을 따른다.

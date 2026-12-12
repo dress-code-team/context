@@ -11,7 +11,7 @@ paths:
     post:
       tags: [auth]
       summary: 구글 로그인
-      description: 구글 로그인만 지원한다. 처음 로그인하면 자동으로 가입된다. 응답의 hasBaseDesign으로 취향 탐색과 홈 중 시작 화면을 정한다.
+      description: 구글 로그인만 지원한다. 처음 로그인하면 자동으로 가입된다. hasBaseDesign은 해당 회원에게 성공한 BASE 생성 결과가 하나라도 있으면 true다. 프론트는 백엔드 이슈 30 병합 후 이 값으로 취향 탐색과 홈 중 시작 화면을 정한다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -35,7 +35,7 @@ paths:
     get:
       tags: [member]
       summary: 내 정보 조회
-      description: 닉네임, 용어 설명 기본값, 기본 시안 유무, 웨딩홀 등록 여부를 읽는다.
+      description: 닉네임, 용어 설명 기본값, 기본 시안 유무, 웨딩홀 등록 여부를 읽는다. hasBaseDesign은 구글 로그인과 같은 기준을 사용하며, 해당 회원에게 성공한 BASE 생성 결과가 하나라도 있으면 true다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'
@@ -120,6 +120,9 @@ paths:
       tags: [design]
       summary: 빌더 입력 저장
       description: 빌더에서 고른 속성과 기타 글을 저장한다. usage로 기본 시안(BASE)과 입어본 드레스(FITTING)를 구분한다.
+      externalDocs:
+        description: 빌더의 기타 글과 중복 태그 처리
+        url: https://github.com/dress-code-team/context/blob/main/domain/rules.md#%EB%B9%8C%EB%8D%94%EC%99%80-%ED%94%BC%ED%8C%85%EC%9D%98-%EA%B8%B0%ED%83%80-%EA%B8%80
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'

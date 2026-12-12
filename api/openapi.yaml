@@ -171,7 +171,7 @@ paths:
     post:
       tags: [tour]
       summary: 드레스 기록 작성
-      description: 샵 이름, 속성 태그, 기타 글, 별점, 좋았던 점과 싫었던 점을 한 번에 저장한다. 응답에 기본 시안과의 일치율이 들어 있다.
+      description: 샵 이름, 속성 태그, 기타 글, 별점, 좋았던 점과 싫었던 점을 한 번에 저장한다. 이때 만든 참고 이미지(designId)와 첨부 사진(photoMediaIds)도 선택적으로 함께 저장할 수 있다. 응답에 기본 시안과의 일치율이 들어 있다.
       responses:
         default:
           $ref: '#/components/responses/DocumentedInNotion'

@@ -9,6 +9,7 @@
 | 이미지 열람, 피드백 삭제, 추가 추천에 어떤 조건이 붙는가? | [도메인 규칙](domain/rules.md) |
 | 기획한 API의 메서드와 경로는 무엇인가? | [OpenAPI 초기 목록](api/openapi.yaml) · [팀 Notion 상세 명세](https://marshy-english-c17.notion.site/API-43244d828e6780678d2ef48de4341996) |
 | 구현된 API를 프론트에서 어떻게 확인하는가? | [첫 연동 가이드](api/first-integration.md) |
+| 백엔드에서 API와 업무 로직은 어디에 두는가? | [도메인별 패키지와 계층](domain/backend-architecture.md) |
 | 기획서와 API 표 사이에서 아직 결정할 내용은 무엇인가? | [결정 대기 목록](decisions/open-questions.md) |
 | API 변경 PR을 어떻게 검토하는가? | [팀 API 리뷰 스킬](skills/review-api-change/SKILL.md) |
 

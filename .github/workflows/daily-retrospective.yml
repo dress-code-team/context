@@ -1,0 +1,65 @@
+name: 데일리 개발 회고
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '회고 날짜 (YYYY-MM-DD, 생략하면 한국 시간 오늘)'
+        required: false
+        type: string
+      entry:
+        description: '내 회고 (한 일과 결과 / 배운 점이나 막힌 점 / 다음 행동). 비우면 날짜 페이지만 엽니다.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  retrospective:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: 팀 위키 가져오기
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}.wiki
+          ref: master
+      - name: 날짜 페이지 준비 및 내 회고 추가
+        shell: bash
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+          ENTRY: ${{ inputs.entry }}
+          TZ: Asia/Seoul
+        run: |
+          set -euo pipefail
+          day=${REQUESTED_DATE:-$(date +%F)}
+          if [[ ! $day =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [[ $(date -d "$day" +%F) != "$day" ]]; then
+            echo 'YYYY-MM-DD 형식의 실제 날짜를 입력해 주세요.' >&2
+            exit 1
+          fi
+          slug="$day-데일리-개발-회고"
+          page="$slug.md"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/wiki/$slug"
+          marker="<!-- retrospective-run-$GITHUB_RUN_ID -->"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # 동시에 제출한 회고나 웹 편집을 보존하도록 매번 최신 위키에서 시작한다.
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin master
+            git switch --quiet --detach FETCH_HEAD
+            if [[ ! -e $page ]]; then
+              printf '각자 아래에 자신의 회고를 덧붙입니다. [작성 양식](./데일리-개발-회고-양식)\n' > "$page"
+            fi
+            if [[ $ENTRY =~ [^[:space:]] ]] && ! grep -Fxq -- "$marker" "$page"; then
+              printf '\n## @%s\n\n%s\n\n%s\n' "$GITHUB_ACTOR" "$ENTRY" "$marker" >> "$page"
+            fi
+            git add -- "$page"
+            if git diff --cached --quiet; then break; fi
+            git commit --quiet -m "$day 데일리 개발 회고"
+            if git push origin HEAD:refs/heads/master; then break; fi
+            if [[ $attempt == 5 ]]; then exit 1; fi
+            sleep "$attempt"
+          done
+          printf '[%s 회고 보기](%s) · [위키에서 이어 쓰기](%s/_edit)\n' "$day" "$url" "$url" >> "$GITHUB_STEP_SUMMARY"

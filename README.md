@@ -12,6 +12,13 @@
 | 백엔드에서 API와 업무 로직은 어디에 두는가? | [도메인별 패키지와 계층](domain/backend-architecture.md) |
 | 기획서와 API 표 사이에서 아직 결정할 내용은 무엇인가? | [결정 대기 목록](decisions/open-questions.md) |
 | API 변경 PR을 어떻게 검토하는가? | [팀 API 리뷰 스킬](skills/review-api-change/SKILL.md) |
+| 회의, 결정, 데일리 개발 회고는 어디에 남기는가? | [팀 위키](https://github.com/dress-code-team/context/wiki) · [날짜별 회고 작성](https://github.com/dress-code-team/context/actions/workflows/daily-retrospective.yml) |
+
+## 팀 작업 방식
+
+기능 이슈에는 사용자 상황과 수용 조건을 적는다. 프론트엔드와 백엔드는 공통 도메인 용어와 규칙을 기준으로 구현하고, PR에서 기대 동작을 테스트나 재현 결과와 대조한다. 칸반 보드에서 작업 상태를 공유한다.
+
+데일리 개발 회고는 한국 시간 기준으로 날짜마다 위키 한 페이지에 모은다. 첫 작성자가 페이지를 만들고, 이후에는 같은 페이지에 각자의 기록을 덧붙인다. 회고에서 정한 개선은 후속 이슈로 연결한다. 제품 동작이나 API에 대한 합의가 바뀌면 결정 기록에 근거를 남기고 해당 명세와 수용 조건을 갱신한다. [회고 양식](https://github.com/dress-code-team/context/wiki/데일리-개발-회고-양식)
 
 ## 앱에 명세 변경 반영하기
 

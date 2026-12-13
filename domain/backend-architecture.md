@@ -12,6 +12,12 @@
 
 Spring Boot 시작 클래스는 `team.dresscode`, 공통 보안 설정은 `team.dresscode.config`에 둔다. springdoc은 `team.dresscode.domain` 하위의 MVC 핸들러를 탐색한다. 새 API를 추가하면 해당 도메인의 컨트롤러가 선언한 메서드·경로와 DTO가 생성된 JSON에 반영되는지 [첫 연동 절차](../api/first-integration.md)에 따라 확인한다.
 
+## 공통 예외 처리와 디자인 소유자
+
+인증과 업무 도메인은 `team.dresscode.common.response`의 예외 타입과 처리기를 공유한다. 인증 오류 코드도 같은 체계에 추가한다. 통합 시 디자인·피팅의 기존 오류와 인증 오류가 각각 약속한 HTTP 상태와 본문 코드를 반환하는지 함께 검증한다. [공통 오류 응답](../api/first-integration.md#공통-오류-응답) · [인증 통합 합의](https://github.com/dress-code-team/backend/pull/29#discussion_r4898862856)
+
+`POST /designs`의 소유자는 검증된 액세스 토큰의 `sub`에 담긴 회원 ID다. 인증 통합 시 `CurrentUserProvider`가 이 ID를 제공하도록 연결한다. 서로 다른 두 회원이 각자 디자인을 저장했을 때 각 행의 `dress_designs.user_id`가 요청한 회원 ID와 일치해야 한다. [소유자 검증 합의](https://github.com/dress-code-team/backend/pull/29#discussion_r4898899179) · [실제 컬럼명 확인](https://github.com/dress-code-team/backend/pull/29#issuecomment-7653879892)
+
 ## 패키지 설명과 검증
 
 `shop.controller/package-info.java`는 드레스샵 컨트롤러 패키지의 용도를 설명하는 선택적 Javadoc 파일이다. Spring MVC와 springdoc은 실제 컨트롤러의 요청 매핑을 사용하므로 이 파일 없이도 동작한다. 새 도메인에서는 첫 컨트롤러를 구현할 때 패키지를 만들면 된다.

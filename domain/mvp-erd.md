@@ -27,6 +27,8 @@
 
 ![공통 태그와 분류별 선택, 디자인 입력과 생성 작업 및 결과의 관계](erd/design-generation.png)
 
+디자인 용도는 HTTP 요청·응답에서 `usage`, MySQL의 `dress_designs` 테이블에서 `usage_type`으로 표기한다. 두 이름 모두 `BASE`(기본 시안)와 `FITTING`(피팅용 참고 이미지)을 구분한다. 물리 컬럼명은 MySQL 예약어인 `usage`를 피하기 위해 정했다. [컬럼명 합의](https://github.com/dress-code-team/backend/pull/14#issuecomment-7653557679)
+
 | 저장 단위 | 정규화·반정규화 판단 | 제약과 확인 사례 |
 | --- | --- | --- |
 | `style_tags`, `design_tags` | 표시명과 용어 설명은 태그 사전에 한 번 둔다. 연결 행에는 분류 코드를 의도적으로 중복 저장해 ‘한 디자인에 분류당 하나’를 DB가 강제할 수 있게 한다. | 여섯 분류 코드만 허용한다. `PK(design_id, category_code)`와 사전으로 향하는 복합 FK `(category_code, tag_id)`를 함께 사용한다. ‘모르겠음’은 연결 행 생략이다. |

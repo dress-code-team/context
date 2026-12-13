@@ -12,13 +12,15 @@
 
 오류 본문은 `success: false`, `code`, `message`, `data: null`을 담는다. 프론트는 HTTP 상태와 본문의 코드를 함께 확인한다.
 
-| 요청 사례 | HTTP | 본문의 `code` |
+| 오류 상황 | HTTP | 본문의 `code` |
 | --- | --- | --- |
 | JSON을 읽을 수 없거나 필드 타입이 다름. 예를 들어 정수 ID에 `"11"` 또는 `11.9`, 문자열에 `true`, enum에 숫자를 보내면 형식 오류로 처리한다. | 400 | `COMMON400` |
+| 요청한 경로가 존재하지 않음 | 404 | `COMMON404` |
 | 해당 경로에서 지원하지 않는 HTTP 메서드 | 405 | `COMMON405` |
 | 해당 작업이 지원하지 않는 요청 미디어 타입(`Content-Type`) | 415 | `COMMON415` |
+| 서버에서 예상하지 못한 예외가 발생함 | 500 | `COMMON500` |
 
-도메인 오류는 해당 상태와 코드를 유지한다. 예를 들어 빌더에 존재하지 않는 태그 ID를 보내면 HTTP 400과 `DESIGN4001`을 반환한다. [JSON 타입 검증](https://github.com/dress-code-team/backend/pull/14#issuecomment-7648013325) · [공통 오류 코드 통합](https://github.com/dress-code-team/backend/pull/29#issuecomment-7653879892)
+도메인 오류는 해당 상태와 코드를 유지한다. 존재하지 않는 태그 ID를 보내면 빌더는 HTTP 400 `DESIGN4001`, [피팅 작성](../domain/rules.md#피팅-기록-입력)은 HTTP 400 `TOUR4001`을 반환한다. 피팅에 참고 이미지를 연결할 수 없을 때는 HTTP 404 `DESIGN404`를 반환한다. [JSON 타입 검증](https://github.com/dress-code-team/backend/pull/14#issuecomment-7648013325) · [공통 오류 코드 통합](https://github.com/dress-code-team/backend/pull/29#issuecomment-7653879892)
 
 ## 한 기능을 연결할 때
 

@@ -38,6 +38,19 @@
 | 좋았던 점 `likedText` | 선택 | 최대 2,000자. |
 | 싫었던 점 `dislikedText` | 선택 | 최대 2,000자. |
 
-글자 수는 프론트와 백엔드 모두 유니코드 코드 포인트 단위로 센다. 길이 초과, 필수값 누락, 별점 범위·형식 오류는 HTTP 400과 `COMMON400`으로 응답한다. 화면에는 어떤 필드를 어떻게 고치면 되는지 한국어로 안내한다.
+글자 수는 프론트와 백엔드 모두 유니코드 코드 포인트 단위로 센다. 길이 초과, 필수값 누락, 별점 범위·형식 오류는 HTTP 400과 `COMMON400`으로 응답한다. 화면에는 어떤 필드를 어떻게 고치면 되는지 한국어로 안내한다. [작성 API의 입력 검증과 경계값 테스트](https://github.com/dress-code-team/backend/pull/28/commits/bf5342e01ba499d060215481f3b0c0b0a5c90414)
 
-수정 요청에서 `freeText`를 생략하면 기존 기타 글을 유지한다. `{"freeText":"   "}`을 보내면 기존 기타 글을 지운다. [작성 API의 입력 검증과 경계값 테스트](https://github.com/dress-code-team/backend/pull/28/commits/bf5342e01ba499d060215481f3b0c0b0a5c90414)
+### 피팅 작성 오류
+
+| `POST /me/fittings` 요청 | HTTP | 본문의 `code` |
+| --- | --- | --- |
+| 태그 목록에 `null`이나 존재하지 않는 ID가 있거나, 같은 분류의 태그를 두 번 보냄(동일 ID 반복 포함) | 400 | `TOUR4001` |
+| `designId`로 지정한 참고 이미지를 피팅에 연결할 수 없음 | 404 | `DESIGN404` |
+
+### 평가 글과 기타 글 지우기
+
+작성·수정 시 `likedText`와 `dislikedText`에 빈 문자열이나 공백만 보내면 해당 값을 `null`로 저장한다. 수정 시 각 평가 필드를 생략하거나 `null`로 보내면 기존 글을 유지한다.
+
+화면 09에서 좋았던 점만 지웠다면 `{"likedText":"","dislikedText":null}`처럼 보낸다. 싫었던 점은 그대로 남는다. 기타 글은 수정 요청에서 `freeText`를 생략하면 유지하고, `{"freeText":"   "}`을 보내면 지운다.
+
+> [백엔드 작성 API 670bd5f](https://github.com/dress-code-team/backend/commit/670bd5fffab5672d2b4302badb59e3dbc6d79b94)는 공백만 있는 평가 글도 그대로 저장한다. [리뷰에서 제안한 기준](https://github.com/dress-code-team/context/pull/6#issuecomment-7666388779)에 맞춰 작성 시에도 빈 문자열과 공백만 있는 평가 글을 `null`로 변환해야 한다.

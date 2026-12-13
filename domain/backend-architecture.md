@@ -18,6 +18,12 @@ Spring Boot 시작 클래스는 `team.dresscode`, 공통 보안 설정은 `team.
 
 `POST /designs`의 소유자는 검증된 액세스 토큰의 `sub`에 담긴 회원 ID다. 인증 통합 시 `CurrentUserProvider`가 이 ID를 제공하도록 연결한다. 서로 다른 두 회원이 각자 디자인을 저장했을 때 각 행의 `dress_designs.user_id`가 요청한 회원 ID와 일치해야 한다. [소유자 검증 합의](https://github.com/dress-code-team/backend/pull/29#discussion_r4898899179) · [실제 컬럼명 확인](https://github.com/dress-code-team/backend/pull/29#issuecomment-7653879892)
 
+## 이미지 생성 작업과 API 서버 운영
+
+운영 DB에 연결하는 API 서버는 한 번에 한 인스턴스만 실행한다. 배포할 때도 기존 API 프로세스가 종료된 뒤 새 프로세스를 시작한다. [운영 배포 구성](https://github.com/dress-code-team/backend/pull/32) · [이미지 생성 작업 논의](https://github.com/dress-code-team/backend/pull/33#issuecomment-7670027870)
+
+서버가 시작되면 `ImageGenerationWorker`는 이전 실행에서 끝나지 않은 `PENDING`·`RUNNING` 작업을 `FAILED`로 바꾸고 오류 코드 `INTERRUPTED`를 기록한다. 화면은 상태 조회에서 이 코드를 받으면 대기를 끝내고 바로 ‘다시 만들기’를 제공한다. 사용자가 다시 만들기를 선택하면 [이미지 생성 규칙](rules.md)에 따라 새 `requestKey`로 요청한다.
+
 ## 패키지 설명과 검증
 
 `shop.controller/package-info.java`는 드레스샵 컨트롤러 패키지의 용도를 설명하는 선택적 Javadoc 파일이다. Spring MVC와 springdoc은 실제 컨트롤러의 요청 매핑을 사용하므로 이 파일 없이도 동작한다. 새 도메인에서는 첫 컨트롤러를 구현할 때 패키지를 만들면 된다.

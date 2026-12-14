@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | `users`, `auth_sessions` | 계정의 닉네임·용어 설정과 기기별로 수명이 다른 세션을 분리한다. 사용자별 다음 드레스 번호는 동시 작성 때도 번호를 재사용하지 않기 위한 작은 카운터다. | Google subject는 필수·고유, 닉네임 수정은 1~20자. 세션은 사용자 FK·만료 시각·고유한 리프레시 토큰 다이제스트를 갖는다. 로그아웃 시 해당 세션을 무효화한다. `hasHall`, `hasBaseDesign`은 존재 조회로 응답한다. |
 | `user_halls` | 사용자 키를 PK이자 FK로 사용한다. 홀을 건너뛰면 행이 없다. | 등록 시 분위기와 크기 필수, 이름 선택. 분위기는 BRIGHT/DARK/OUTDOOR, 크기는 SMALL/MEDIUM/LARGE. 같은 사용자가 다시 PUT하면 한 행을 갱신한다. |
-| `taste_feedback` | 사용자와 탐색 이미지 사이의 다대다 관계에 선호를 둔다. 태그별 집계는 원본 평가와 이미지 태그에서 계산한다. | 복합 PK `(user_id, design_id)`, 선호는 LIKE/DISLIKE. 서비스가 대상 종류 CURATED를 검사한다. 같은 이미지에 다시 투표하면 선호와 갱신 시각만 바뀐다. |
+| `taste_feedback` | 사용자와 탐색 이미지 사이의 다대다 관계에 선호를 둔다. 태그별 집계는 원본 평가와 이미지 태그에서 계산한다. | `PK(feedback_id)`와 `UQ(user_id, design_id)`, 선호는 LIKE/DISLIKE. API가 `feedbackId`를 돌려주므로 대리 키를 두고, 한 이미지에 평가 하나는 고유 제약으로 지킨다. 서비스가 대상 종류 CURATED를 검사한다. 같은 이미지에 다시 투표하면 선호와 갱신 시각만 바뀌고 `feedbackId`와 생성 시각은 유지된다. 회원이나 이미지가 삭제되면 평가도 함께 삭제된다. 위 그림의 `PK (user_id, design_id)` 표기는 이 표를 따른다. [구현](https://github.com/dress-code-team/backend/pull/47) |
 
 [회원 조회](https://app.notion.com/p/43244d828e6781fbb21fe3d0333b003d) · [홀 등록](https://app.notion.com/p/43244d828e678110a525db7c80bf6628) · [탐색 피드백](https://app.notion.com/p/43244d828e6781e38f1eea1246114be8)
 
